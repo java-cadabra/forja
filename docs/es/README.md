@@ -11,6 +11,7 @@ Los agentes de código ya conocen lo básico de los frameworks populares. Donde 
 | Skill | Para | Incluye la skill oficial | Evals a ciegas |
 |---|---|---|---|
 | [`likec4-forja`](../../skills/likec4-forja/) | [LikeC4](https://likec4.dev) 1.61.1 (arquitectura como código) | sí: `likec4-dsl` de `likec4/likec4` en `v1.61.1`, más una capa comprobada | solo la oficial 36,8 % → con la capa de forja 100 % ([resultados](../../evals/likec4-forja/resultados.md)) |
+| [`archunit-forja`](../../skills/archunit-forja/) | [ArchUnit](https://www.archunit.org) 1.5.x (actual 1.5.1), tests de arquitectura en Java | no hay skill oficial: forjada desde cero | sin skill 81,6 % → con la skill 93,0 % en casos que no había visto ([resultados](../../evals/archunit-forja/resultados.md)) |
 | [`lombok-forja`](../../skills/lombok-forja/) | [Project Lombok](https://projectlombok.org) 1.18.x (actual 1.18.48) | no hay skill oficial: forjada desde cero | sin skill 89,0 % → con la skill 97,3 % en casos que no había visto ([resultados](../../evals/lombok-forja/resultados.md)) |
 
 Cada carpeta de skill es autónoma: `SKILL.md`, `references/`, `LICENSE` y `NOTICE.md`.
@@ -130,5 +131,5 @@ LICENSE               MIT
 ## Licencias
 
 - El texto escrito para forja (capas, skills forjadas y esta documentación) tiene [licencia MIT](../../LICENSE).
-- Las skills oficiales y los fragmentos de documentación conservan sus licencias. El `NOTICE.md` de cada skill las nombra, con el commit exacto usado. LikeC4 y su skill `likec4-dsl` son MIT (© Denis Davydkov); la documentación de Lombok es MIT (© The Project Lombok Authors).
-- forja no tiene relación con LikeC4, Project Lombok ni ningún otro proyecto cuyas skills o documentación usa.
+- Las skills oficiales y los fragmentos de documentación conservan sus licencias. El `NOTICE.md` de cada skill las nombra, con el commit exacto usado. LikeC4 y su skill `likec4-dsl` son MIT (© Denis Davydkov); la documentación de Lombok es MIT (© The Project Lombok Authors); la guía de usuario de ArchUnit es Apache-2.0 (© TNG Technology Consulting GmbH).
+- forja no tiene relación con LikeC4, Project Lombok, ArchUnit ni ningún otro proyecto cuyas skills o documentación usa.

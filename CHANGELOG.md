@@ -2,6 +2,11 @@
 
 Each skill is versioned on its own: `<skill>@<framework version>-<revision>`, one git tag per release.
 
+## archunit-forja@1.5.1-1 (2026-12-12)
+
+- First release, for ArchUnit 1.5.x (current 1.5.1). There is no official ArchUnit skill: forged from scratch from the official user guide (JUnit 6/5/4 artifacts, import and cache, `junit.testFilter`, package identifiers, architectures and slices, frozen rules and their store, missing classes, `archunit.properties`).
+- Blind evals: 81.6 % without the skill, 93.0 % with it on five cases written after the first measurement (95.0 % vs 83.3 % on all twelve measuring cases), no case worse ([results](evals/archunit-forja/resultados.md)).
+
 ## likec4-forja@1.61.1-1 (2026-12-12)
 
 - First release, for LikeC4 1.61.1: the official `likec4-dsl` skill from `likec4/likec4` at `v1.61.1` (commit `2339a2b`), unchanged, plus the forja layer (dynamic views, deployment, multi-file models and projects, CLI and CI, extend, metadata and diffs).

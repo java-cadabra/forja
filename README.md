@@ -11,6 +11,7 @@ Coding agents already know the basics of popular frameworks. Where they go wrong
 | Skill | For | Includes the official skill | Blind evals |
 |---|---|---|---|
 | [`likec4-forja`](skills/likec4-forja/) | [LikeC4](https://likec4.dev) 1.61.1 (architecture as code) | yes: `likec4-dsl` from `likec4/likec4` at `v1.61.1`, plus a verified layer | official skill alone 36.8 % → with the forja layer 100 % ([results](evals/likec4-forja/resultados.md)) |
+| [`archunit-forja`](skills/archunit-forja/) | [ArchUnit](https://www.archunit.org) 1.5.x (current 1.5.1), architecture tests in Java | no official skill exists: forged from scratch | no skill 81.6 % → with the skill 93.0 % on unseen cases ([results](evals/archunit-forja/resultados.md)) |
 | [`lombok-forja`](skills/lombok-forja/) | [Project Lombok](https://projectlombok.org) 1.18.x (current 1.18.48) | no official skill exists: forged from scratch | no skill 89.0 % → with the skill 97.3 % on unseen cases ([results](evals/lombok-forja/resultados.md)) |
 
 Every skill folder is self-contained: `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md`.
@@ -130,5 +131,5 @@ LICENSE               MIT
 ## Licenses
 
 - The text written for forja (forja layers, forged skills, these docs) is under the [MIT License](LICENSE).
-- Official skills and documentation excerpts keep their own licenses. Each skill's `NOTICE.md` names them, with the exact commit used. LikeC4 and its `likec4-dsl` skill are MIT (© Denis Davydkov); Lombok's documentation is MIT (© The Project Lombok Authors).
-- forja is not affiliated with LikeC4, Project Lombok or any other project whose skills or documentation it uses.
+- Official skills and documentation excerpts keep their own licenses. Each skill's `NOTICE.md` names them, with the exact commit used. LikeC4 and its `likec4-dsl` skill are MIT (© Denis Davydkov); Lombok's documentation is MIT (© The Project Lombok Authors); ArchUnit's user guide is Apache-2.0 (© TNG Technology Consulting GmbH).
+- forja is not affiliated with LikeC4, Project Lombok, ArchUnit or any other project whose skills or documentation it uses.
