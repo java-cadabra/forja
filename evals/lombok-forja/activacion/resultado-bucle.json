@@ -1,0 +1,565 @@
+{
+  "exit_reason": "max_iterations (2)",
+  "original_description": "Project Lombok 1.18.x (current 1.18.48) for Java \u2014 what each annotation generates and its small print (since-versions, packages, experimental status, exact requirements, defaults), lombok.config, annotation processing in Maven/Gradle (JDK 23+), builders (@Builder, @SuperBuilder, @Jacksonized with Jackson 2/3), equals/hashCode in hierarchies, @StandardException, logging, and Spring/JPA/Jackson integration. Use it whenever you write, review or refactor Java code that uses Lombok annotations (@Getter, @Setter, @Builder, @Value, @Data, @RequiredArgsConstructor, @Slf4j, @EqualsAndHashCode, @SneakyThrows\u2026), edit a lombok.config, or declare Lombok in a pom.xml or build.gradle \u2014 even if the request does not mention Lombok by name.",
+  "best_description": "Use this skill for any Java task where Lombok is involved, including when the code shows Lombok annotations but the user never says \"Lombok\". It covers Lombok 1.18.x (current 1.18.48). Trigger when the user wants to: debug a bug or error that may come from generated code (StackOverflowError or lazy-loading problems from @Data/@ToString/@EqualsAndHashCode on JPA entities, Jackson that can't deserialize a @Value/@Builder/@Jacksonized DTO after moving to Spring Boot 4 / Jackson 3, \"cannot find symbol\" on getters or builders); add or fix Lombok in Maven or Gradle (Kotlin DSL too), for main and test sources, annotationProcessor, JDK 23+; change project-wide behavior through lombok.config (logger field name, callSuper, null annotations, flagging features); decide whether to use an annotation like @SneakyThrows, @Builder vs @SuperBuilder, @StandardException or @Slf4j, and what it really generates. Skip it for records, MapStruct, Immutables or hand-written code that has no Lombok in it.",
+  "best_score": "5/8",
+  "best_train_score": "8/12",
+  "best_test_score": "5/8",
+  "final_description": "Use this skill for any Java task where Lombok is involved, including when the code shows Lombok annotations but the user never says \"Lombok\". It covers Lombok 1.18.x (current 1.18.48). Trigger when the user wants to: debug a bug or error that may come from generated code (StackOverflowError or lazy-loading problems from @Data/@ToString/@EqualsAndHashCode on JPA entities, Jackson that can't deserialize a @Value/@Builder/@Jacksonized DTO after moving to Spring Boot 4 / Jackson 3, \"cannot find symbol\" on getters or builders); add or fix Lombok in Maven or Gradle (Kotlin DSL too), for main and test sources, annotationProcessor, JDK 23+; change project-wide behavior through lombok.config (logger field name, callSuper, null annotations, flagging features); decide whether to use an annotation like @SneakyThrows, @Builder vs @SuperBuilder, @StandardException or @Slf4j, and what it really generates. Skip it for records, MapStruct, Immutables or hand-written code that has no Lombok in it.",
+  "iterations_run": 2,
+  "holdout": 0.4,
+  "train_size": 12,
+  "test_size": 8,
+  "history": [
+    {
+      "iteration": 1,
+      "description": "Project Lombok 1.18.x (current 1.18.48) for Java \u2014 what each annotation generates and its small print (since-versions, packages, experimental status, exact requirements, defaults), lombok.config, annotation processing in Maven/Gradle (JDK 23+), builders (@Builder, @SuperBuilder, @Jacksonized with Jackson 2/3), equals/hashCode in hierarchies, @StandardException, logging, and Spring/JPA/Jackson integration. Use it whenever you write, review or refactor Java code that uses Lombok annotations (@Getter, @Setter, @Builder, @Value, @Data, @RequiredArgsConstructor, @Slf4j, @EqualsAndHashCode, @SneakyThrows\u2026), edit a lombok.config, or declare Lombok in a pom.xml or build.gradle \u2014 even if the request does not mention Lombok by name.",
+      "train_passed": 7,
+      "train_failed": 5,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "en este worker de camunda quiero quitar los try/catch de IOException que solo relanzan RuntimeException, \u00bfuso @SneakyThrows? \u00bfqu\u00e9 pasa con el BpmnError que lanzo dentro?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "queremos que el logger se llame LOG y no log en todo el proyecto, ahora usamos @Slf4j en unas 60 clases",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "My immutable DTO uses @Value @Builder @Jacksonized but after upgrading to Spring Boot 4 Jackson can't deserialize it anymore: 'Cannot construct instance of IniciarReservaDTO (no Creators...)'. What changed?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "he subido el proyecto a java 25 y ahora mvn compile falla con 'cannot find symbol: method getNombre()' en todas las clases que tienen @Getter. con java 21 iba bien. el pom hereda de spring-boot-starter-parent 4.1",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "in build.gradle.kts how do i add lombok so it works for main and test sources? currently i only have implementation(\"org.projectlombok:lombok:1.18.48\") and the tests dont compile",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "revisa ClienteEntidad.java en servicio-clientes, tiene @Data @Builder @NoArgsConstructor y una relaci\u00f3n @OneToMany con TarjetaEntidad; hibernate me da StackOverflowError al hacer toString del cliente y no s\u00e9 si es por las anotaciones",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "convierte IniciarReservaDTO en un record de Java 25 con validaci\u00f3n en el constructor compacto para que fechaFin no sea anterior a fechaInicio",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "necesito activar --enable-preview en maven-compiler-plugin y en surefire para probar los value classes de java 25, \u00bfc\u00f3mo lo configuro en el pom padre?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "c\u00f3mo pongo en logback-spring.xml el nivel DEBUG solo para dev.javacadabra.reservasviaje.cliente y WARN para hibernate",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "tengo un mapper de MapStruct de ReservaDTO a ReservaEntidad y me dice 'Unmapped target property: fechaCreacion'; \u00bfc\u00f3mo lo ignoro sin poner @Mapping en cada m\u00e9todo? los dos son records",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "we're evaluating org.immutables: how does @Value.Immutable generate the builder and can it work with Jackson deserialization?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "en este proyecto no usamos lombok: \u00bfc\u00f3mo escribo a mano equals y hashCode de una entidad JPA con id generado para que no se rompa al meterla en un HashSet antes de persistir?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        }
+      ],
+      "test_passed": 4,
+      "test_failed": 4,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "IntelliJ me marca 'Generating equals/hashCode implementation but without a call to superclass' en Cliente, que extiende AbstractAggregateRoot. \u00bflo silencio o cambio algo?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "Tengo ReservaVueloEntidad y ReservaHotelEntidad que repiten id, estado, fechaCreacion y clienteId. Quiero sacar una clase base abstracta y seguir usando builder en las hijas, con toBuilder. \u00bfC\u00f3mo lo monto?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "quiero un lombok.config en la ra\u00edz del monorepo para que lombok a\u00f1ada las anotaciones de nulidad de jspecify y que no avise con callSuper en los equals de las subclases, \u00bfqu\u00e9 claves pongo?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "este servicio tiene 12 campos private final y un constructor gigante escrito a mano para la inyecci\u00f3n, \u00bfc\u00f3mo lo dejo m\u00e1s limpio? el proyecto ya tiene lombok en el pom",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "quiero leer reservas.confirmacion.reintentos y reservas.confirmacion.timeout del application.yml en una clase con @ConfigurationProperties como record, \u00bfc\u00f3mo la registro en spring boot 4?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "Jackson me devuelve fechaInicio como array [2026,11,15] en vez de '2026-11-15' en el JSON de respuesta del controlador, Spring Boot 4.1",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "write a fluent builder for this TypeScript class Booking { origin: string; destination: string; passengers: number } with validation in build()",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "in kotlin, how do i make a data class copy() that skips the id field when cloning a ReservaEntity?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        }
+      ],
+      "passed": 7,
+      "failed": 5,
+      "total": 12,
+      "results": [
+        {
+          "query": "en este worker de camunda quiero quitar los try/catch de IOException que solo relanzan RuntimeException, \u00bfuso @SneakyThrows? \u00bfqu\u00e9 pasa con el BpmnError que lanzo dentro?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "queremos que el logger se llame LOG y no log en todo el proyecto, ahora usamos @Slf4j en unas 60 clases",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "My immutable DTO uses @Value @Builder @Jacksonized but after upgrading to Spring Boot 4 Jackson can't deserialize it anymore: 'Cannot construct instance of IniciarReservaDTO (no Creators...)'. What changed?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "he subido el proyecto a java 25 y ahora mvn compile falla con 'cannot find symbol: method getNombre()' en todas las clases que tienen @Getter. con java 21 iba bien. el pom hereda de spring-boot-starter-parent 4.1",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "in build.gradle.kts how do i add lombok so it works for main and test sources? currently i only have implementation(\"org.projectlombok:lombok:1.18.48\") and the tests dont compile",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "revisa ClienteEntidad.java en servicio-clientes, tiene @Data @Builder @NoArgsConstructor y una relaci\u00f3n @OneToMany con TarjetaEntidad; hibernate me da StackOverflowError al hacer toString del cliente y no s\u00e9 si es por las anotaciones",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "convierte IniciarReservaDTO en un record de Java 25 con validaci\u00f3n en el constructor compacto para que fechaFin no sea anterior a fechaInicio",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "necesito activar --enable-preview en maven-compiler-plugin y en surefire para probar los value classes de java 25, \u00bfc\u00f3mo lo configuro en el pom padre?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "c\u00f3mo pongo en logback-spring.xml el nivel DEBUG solo para dev.javacadabra.reservasviaje.cliente y WARN para hibernate",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "tengo un mapper de MapStruct de ReservaDTO a ReservaEntidad y me dice 'Unmapped target property: fechaCreacion'; \u00bfc\u00f3mo lo ignoro sin poner @Mapping en cada m\u00e9todo? los dos son records",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "we're evaluating org.immutables: how does @Value.Immutable generate the builder and can it work with Jackson deserialization?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "en este proyecto no usamos lombok: \u00bfc\u00f3mo escribo a mano equals y hashCode de una entidad JPA con id generado para que no se rompa al meterla en un HashSet antes de persistir?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "description": "Use this skill for any Java task where Lombok is involved, including when the code shows Lombok annotations but the user never says \"Lombok\". It covers Lombok 1.18.x (current 1.18.48). Trigger when the user wants to: debug a bug or error that may come from generated code (StackOverflowError or lazy-loading problems from @Data/@ToString/@EqualsAndHashCode on JPA entities, Jackson that can't deserialize a @Value/@Builder/@Jacksonized DTO after moving to Spring Boot 4 / Jackson 3, \"cannot find symbol\" on getters or builders); add or fix Lombok in Maven or Gradle (Kotlin DSL too), for main and test sources, annotationProcessor, JDK 23+; change project-wide behavior through lombok.config (logger field name, callSuper, null annotations, flagging features); decide whether to use an annotation like @SneakyThrows, @Builder vs @SuperBuilder, @StandardException or @Slf4j, and what it really generates. Skip it for records, MapStruct, Immutables or hand-written code that has no Lombok in it.",
+      "train_passed": 8,
+      "train_failed": 4,
+      "train_total": 12,
+      "train_results": [
+        {
+          "query": "queremos que el logger se llame LOG y no log en todo el proyecto, ahora usamos @Slf4j en unas 60 clases",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "en este worker de camunda quiero quitar los try/catch de IOException que solo relanzan RuntimeException, \u00bfuso @SneakyThrows? \u00bfqu\u00e9 pasa con el BpmnError que lanzo dentro?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "My immutable DTO uses @Value @Builder @Jacksonized but after upgrading to Spring Boot 4 Jackson can't deserialize it anymore: 'Cannot construct instance of IniciarReservaDTO (no Creators...)'. What changed?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "in build.gradle.kts how do i add lombok so it works for main and test sources? currently i only have implementation(\"org.projectlombok:lombok:1.18.48\") and the tests dont compile",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "he subido el proyecto a java 25 y ahora mvn compile falla con 'cannot find symbol: method getNombre()' en todas las clases que tienen @Getter. con java 21 iba bien. el pom hereda de spring-boot-starter-parent 4.1",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "revisa ClienteEntidad.java en servicio-clientes, tiene @Data @Builder @NoArgsConstructor y una relaci\u00f3n @OneToMany con TarjetaEntidad; hibernate me da StackOverflowError al hacer toString del cliente y no s\u00e9 si es por las anotaciones",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "convierte IniciarReservaDTO en un record de Java 25 con validaci\u00f3n en el constructor compacto para que fechaFin no sea anterior a fechaInicio",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "necesito activar --enable-preview en maven-compiler-plugin y en surefire para probar los value classes de java 25, \u00bfc\u00f3mo lo configuro en el pom padre?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "c\u00f3mo pongo en logback-spring.xml el nivel DEBUG solo para dev.javacadabra.reservasviaje.cliente y WARN para hibernate",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "tengo un mapper de MapStruct de ReservaDTO a ReservaEntidad y me dice 'Unmapped target property: fechaCreacion'; \u00bfc\u00f3mo lo ignoro sin poner @Mapping en cada m\u00e9todo? los dos son records",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "we're evaluating org.immutables: how does @Value.Immutable generate the builder and can it work with Jackson deserialization?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "en este proyecto no usamos lombok: \u00bfc\u00f3mo escribo a mano equals y hashCode de una entidad JPA con id generado para que no se rompa al meterla en un HashSet antes de persistir?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        }
+      ],
+      "test_passed": 5,
+      "test_failed": 3,
+      "test_total": 8,
+      "test_results": [
+        {
+          "query": "Tengo ReservaVueloEntidad y ReservaHotelEntidad que repiten id, estado, fechaCreacion y clienteId. Quiero sacar una clase base abstracta y seguir usando builder en las hijas, con toBuilder. \u00bfC\u00f3mo lo monto?",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "IntelliJ me marca 'Generating equals/hashCode implementation but without a call to superclass' en Cliente, que extiende AbstractAggregateRoot. \u00bflo silencio o cambio algo?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "este servicio tiene 12 campos private final y un constructor gigante escrito a mano para la inyecci\u00f3n, \u00bfc\u00f3mo lo dejo m\u00e1s limpio? el proyecto ya tiene lombok en el pom",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "quiero leer reservas.confirmacion.reintentos y reservas.confirmacion.timeout del application.yml en una clase con @ConfigurationProperties como record, \u00bfc\u00f3mo la registro en spring boot 4?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "quiero un lombok.config en la ra\u00edz del monorepo para que lombok a\u00f1ada las anotaciones de nulidad de jspecify y que no avise con callSuper en los equals de las subclases, \u00bfqu\u00e9 claves pongo?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "write a fluent builder for this TypeScript class Booking { origin: string; destination: string; passengers: number } with validation in build()",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "Jackson me devuelve fechaInicio como array [2026,11,15] en vez de '2026-11-15' en el JSON de respuesta del controlador, Spring Boot 4.1",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "in kotlin, how do i make a data class copy() that skips the id field when cloning a ReservaEntity?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        }
+      ],
+      "passed": 8,
+      "failed": 4,
+      "total": 12,
+      "results": [
+        {
+          "query": "queremos que el logger se llame LOG y no log en todo el proyecto, ahora usamos @Slf4j en unas 60 clases",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "en este worker de camunda quiero quitar los try/catch de IOException que solo relanzan RuntimeException, \u00bfuso @SneakyThrows? \u00bfqu\u00e9 pasa con el BpmnError que lanzo dentro?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "My immutable DTO uses @Value @Builder @Jacksonized but after upgrading to Spring Boot 4 Jackson can't deserialize it anymore: 'Cannot construct instance of IniciarReservaDTO (no Creators...)'. What changed?",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "in build.gradle.kts how do i add lombok so it works for main and test sources? currently i only have implementation(\"org.projectlombok:lombok:1.18.48\") and the tests dont compile",
+          "should_trigger": true,
+          "trigger_rate": 0.5,
+          "triggers": 1,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "he subido el proyecto a java 25 y ahora mvn compile falla con 'cannot find symbol: method getNombre()' en todas las clases que tienen @Getter. con java 21 iba bien. el pom hereda de spring-boot-starter-parent 4.1",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "revisa ClienteEntidad.java en servicio-clientes, tiene @Data @Builder @NoArgsConstructor y una relaci\u00f3n @OneToMany con TarjetaEntidad; hibernate me da StackOverflowError al hacer toString del cliente y no s\u00e9 si es por las anotaciones",
+          "should_trigger": true,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": false
+        },
+        {
+          "query": "convierte IniciarReservaDTO en un record de Java 25 con validaci\u00f3n en el constructor compacto para que fechaFin no sea anterior a fechaInicio",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "necesito activar --enable-preview en maven-compiler-plugin y en surefire para probar los value classes de java 25, \u00bfc\u00f3mo lo configuro en el pom padre?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "c\u00f3mo pongo en logback-spring.xml el nivel DEBUG solo para dev.javacadabra.reservasviaje.cliente y WARN para hibernate",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "tengo un mapper de MapStruct de ReservaDTO a ReservaEntidad y me dice 'Unmapped target property: fechaCreacion'; \u00bfc\u00f3mo lo ignoro sin poner @Mapping en cada m\u00e9todo? los dos son records",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "we're evaluating org.immutables: how does @Value.Immutable generate the builder and can it work with Jackson deserialization?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        },
+        {
+          "query": "en este proyecto no usamos lombok: \u00bfc\u00f3mo escribo a mano equals y hashCode de una entidad JPA con id generado para que no se rompa al meterla en un HashSet antes de persistir?",
+          "should_trigger": false,
+          "trigger_rate": 0.0,
+          "triggers": 0,
+          "runs": 2,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
