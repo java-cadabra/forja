@@ -13,6 +13,7 @@ Coding agents already know the basics of popular frameworks. Where they go wrong
 | [`likec4-forja`](skills/likec4-forja/) | [LikeC4](https://likec4.dev) 1.61.1 (architecture as code) | yes: `likec4-dsl` from `likec4/likec4` at `v1.61.1`, plus a verified layer | official skill alone 36.8 % → with the forja layer 100 % ([results](evals/likec4-forja/resultados.md)) |
 | [`archunit-forja`](skills/archunit-forja/) | [ArchUnit](https://www.archunit.org) 1.5.x (current 1.5.1), architecture tests in Java | no official skill exists: forged from scratch | no skill 81.6 % → with the skill 93.0 % on unseen cases ([results](evals/archunit-forja/resultados.md)) |
 | [`lombok-forja`](skills/lombok-forja/) | [Project Lombok](https://projectlombok.org) 1.18.x (current 1.18.48) | no official skill exists: forged from scratch | no skill 89.0 % → with the skill 97.3 % on unseen cases ([results](evals/lombok-forja/resultados.md)) |
+| [`camunda-forja`](skills/camunda-forja/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: job leasing, starter upgrade, instance migration, centralized secrets | no: the official skills were measured and did not help (91.1 % without them, 87.5 % with them) | no skill 71.4 % → with the skill 94.3 % on unseen cases, **with one case worse** (93 % → 86 %) ([results](evals/camunda-forja/resultados.md)) |
 
 Every skill folder is self-contained: `SKILL.md`, `references/`, `LICENSE` and `NOTICE.md`.
 
@@ -46,7 +47,7 @@ flowchart LR
 
 1. **Raw**: the official documentation of one release is downloaded as it is, with a manifest of URLs, commits and SHA-256 hashes. Nothing downloaded is ever executed.
 2. **Docs**: every page is translated in full (the author reads in Spanish), and a script checks that no heading, code block, table or image was lost or changed.
-3. **Wiki**: the concepts, each linked to its source page and version.
+3. **Wiki**: the concepts, each linked to its source page and version. Layers and short skills that only cover measured gaps (`camunda-forja`) skip this step and come straight from the raw docs.
 4. **Skill**: `SKILL.md` says how to work and when to read each reference; `references/` hold the small print, each section ending with its official URL. Skills are written in English, the language agents read best.
 
 ## Official skills first
@@ -64,6 +65,8 @@ flowchart TD
   L --> C["Combined skill: official, unchanged,<br/>+ the layer (likec4-forja)"]
   M -. "bad, abandoned or<br/>incompatible license" .-> N
 ```
+
+One exception so far: the official Camunda skills did not improve the answers, so `camunda-forja` is a short skill of its own with only the topics where the model failed. It was accepted even though one of its five cases scored lower than without it; the [results](evals/camunda-forja/resultados.md) say why.
 
 Only official skills count: those published by the framework's own organization for its users. Community skills and skills meant for the project's contributors do not.
 
@@ -125,11 +128,12 @@ evals/<name>/         cases, rubric and results of each skill (in Spanish)
 docs/es/              this README in Spanish
 tools/check.py        the check that runs on every push (GitHub Actions)
 CHANGELOG.md          one entry per release tag
-LICENSE               MIT
+LICENSE               MIT (camunda-forja has its own: CC BY-SA 4.0)
 ```
 
 ## Licenses
 
-- The text written for forja (forja layers, forged skills, these docs) is under the [MIT License](LICENSE).
+- The text written for forja (forja layers, forged skills, these docs) is under the [MIT License](LICENSE), except `camunda-forja`.
+- **`camunda-forja` and its evals are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, because they adapt the Camunda documentation, which is CC BY-SA 3.0. If you share a modified version, it must keep a compatible share-alike license.
 - Official skills and documentation excerpts keep their own licenses. Each skill's `NOTICE.md` names them, with the exact commit used. LikeC4 and its `likec4-dsl` skill are MIT (© Denis Davydkov); Lombok's documentation is MIT (© The Project Lombok Authors); ArchUnit's user guide is Apache-2.0 (© TNG Technology Consulting GmbH).
-- forja is not affiliated with LikeC4, Project Lombok, ArchUnit or any other project whose skills or documentation it uses.
+- forja is not affiliated with LikeC4, Project Lombok, ArchUnit, Camunda or any other project whose skills or documentation it uses.

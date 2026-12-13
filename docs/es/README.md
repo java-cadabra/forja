@@ -13,6 +13,7 @@ Los agentes de código ya conocen lo básico de los frameworks populares. Donde 
 | [`likec4-forja`](../../skills/likec4-forja/) | [LikeC4](https://likec4.dev) 1.61.1 (arquitectura como código) | sí: `likec4-dsl` de `likec4/likec4` en `v1.61.1`, más una capa comprobada | solo la oficial 36,8 % → con la capa de forja 100 % ([resultados](../../evals/likec4-forja/resultados.md)) |
 | [`archunit-forja`](../../skills/archunit-forja/) | [ArchUnit](https://www.archunit.org) 1.5.x (actual 1.5.1), tests de arquitectura en Java | no hay skill oficial: forjada desde cero | sin skill 81,6 % → con la skill 93,0 % en casos que no había visto ([resultados](../../evals/archunit-forja/resultados.md)) |
 | [`lombok-forja`](../../skills/lombok-forja/) | [Project Lombok](https://projectlombok.org) 1.18.x (actual 1.18.48) | no hay skill oficial: forjada desde cero | sin skill 89,0 % → con la skill 97,3 % en casos que no había visto ([resultados](../../evals/lombok-forja/resultados.md)) |
+| [`camunda-forja`](../../skills/camunda-forja/) | [Camunda](https://docs.camunda.io/docs/8.10/) 8.10: leasing de jobs, paso del starter, migración de instancias y secretos centralizados | no: se midieron las oficiales y no ayudaban (91,1 % sin ellas, 87,5 % con ellas) | sin skill 71,4 % → con la skill 94,3 % en casos que no había visto, **con un caso peor** (93 % → 86 %) ([resultados](../../evals/camunda-forja/resultados.md)) |
 
 Cada carpeta de skill es autónoma: `SKILL.md`, `references/`, `LICENSE` y `NOTICE.md`.
 
@@ -46,7 +47,7 @@ flowchart LR
 
 1. **Raw**: la documentación oficial de una versión se descarga tal cual, con un manifiesto de URL, commits y hashes SHA-256. Nada de lo descargado se ejecuta nunca.
 2. **Docs**: cada página se traduce entera (el autor lee en español), y un script comprueba que no se ha perdido ni cambiado ningún encabezado, bloque de código, tabla o imagen.
-3. **Wiki**: los conceptos, cada uno enlazado a su página de origen y su versión.
+3. **Wiki**: los conceptos, cada uno enlazado a su página de origen y su versión. Las capas y las skills cortas que solo cubren huecos medidos (`camunda-forja`) se saltan este paso y salen directamente del raw.
 4. **Skill**: `SKILL.md` dice cómo trabajar y cuándo leer cada referencia; `references/` guarda la letra pequeña, y cada sección termina con su URL oficial. Las skills se escriben en inglés, el idioma que mejor leen los agentes.
 
 ## Primero, la skill oficial
@@ -64,6 +65,8 @@ flowchart TD
   L --> C["Skill combinada: la oficial, sin tocar,<br/>+ la capa (likec4-forja)"]
   M -. "mala, abandonada o<br/>con licencia incompatible" .-> N
 ```
+
+Una excepción hasta ahora: las skills oficiales de Camunda no mejoraban las respuestas, así que `camunda-forja` es una skill propia corta, solo con los temas en los que fallaba el modelo. Se aceptó aunque uno de sus cinco casos saca menos que sin ella; los [resultados](../../evals/camunda-forja/resultados.md) explican por qué.
 
 Solo cuentan las skills oficiales: las que publica la organización del propio framework para sus usuarios. Las de la comunidad y las pensadas para quienes contribuyen al proyecto no cuentan.
 
@@ -125,11 +128,12 @@ evals/<nombre>/       casos, rúbrica y resultados de cada skill (en español)
 docs/es/              este README en español
 tools/check.py        la comprobación que se ejecuta en cada push (GitHub Actions)
 CHANGELOG.md          una entrada por etiqueta publicada
-LICENSE               MIT
+LICENSE               MIT (camunda-forja tiene la suya: CC BY-SA 4.0)
 ```
 
 ## Licencias
 
-- El texto escrito para forja (capas, skills forjadas y esta documentación) tiene [licencia MIT](../../LICENSE).
+- El texto escrito para forja (capas, skills forjadas y esta documentación) tiene [licencia MIT](../../LICENSE), salvo `camunda-forja`.
+- **`camunda-forja` y sus evals tienen licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, porque adaptan la documentación de Camunda, que es CC BY-SA 3.0. Si compartes una versión modificada, tiene que mantener una licencia compatible del mismo tipo.
 - Las skills oficiales y los fragmentos de documentación conservan sus licencias. El `NOTICE.md` de cada skill las nombra, con el commit exacto usado. LikeC4 y su skill `likec4-dsl` son MIT (© Denis Davydkov); la documentación de Lombok es MIT (© The Project Lombok Authors); la guía de usuario de ArchUnit es Apache-2.0 (© TNG Technology Consulting GmbH).
-- forja no tiene relación con LikeC4, Project Lombok, ArchUnit ni ningún otro proyecto cuyas skills o documentación usa.
+- forja no tiene relación con LikeC4, Project Lombok, ArchUnit, Camunda ni ningún otro proyecto cuyas skills o documentación usa.
